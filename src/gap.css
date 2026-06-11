@@ -1,0 +1,70 @@
+/*
+ * CSS Gap Utility Classes (.gap-{size})
+ *
+ * 原理：针对 inline-block 元素，使用 margin 实现间距控制。
+ *
+ * 为什么用 margin 而非 CSS gap？
+ * - CSS `gap` 属性仅适用于 Flexbox / Grid 容器，无法直接作用于 inline-block 布局。
+ * - inline-block 元素之间的间距需要通过 margin 来控制。
+ * - margin 方案兼容性更广，适用于所有 display 类型的元素。
+ *
+ * 尺寸定义：
+ *   xs  =  4px
+ *   sm  =  8px
+ *   md  = 16px
+ *   lg  = 24px
+ *   xl  = 32px
+ *
+ * 方向变体：
+ *   .gap-{size}    — 水平方向（margin-right）
+ *   .gap-{size}-v  — 垂直方向（margin-bottom）
+ *   .gap-{size}-a  — 全方向（margin-right + margin-bottom）
+ */
+
+/* ===================== */
+/*  水平间距（默认方向）   */
+/* ===================== */
+.gap-xs   { display: inline-block; margin-right: 4px;  }
+.gap-sm   { display: inline-block; margin-right: 8px;  }
+.gap-md   { display: inline-block; margin-right: 16px; }
+.gap-lg   { display: inline-block; margin-right: 24px; }
+.gap-xl   { display: inline-block; margin-right: 32px; }
+
+/* ===================== */
+/*  垂直间距              */
+/* ===================== */
+.gap-xs-v { display: inline-block; margin-bottom: 4px;  }
+.gap-sm-v { display: inline-block; margin-bottom: 8px;  }
+.gap-md-v { display: inline-block; margin-bottom: 16px; }
+.gap-lg-v { display: inline-block; margin-bottom: 24px; }
+.gap-xl-v { display: inline-block; margin-bottom: 32px; }
+
+/* ===================== */
+/*  全方向间距             */
+/* ===================== */
+.gap-xs-a { display: inline-block; margin-right: 4px;  margin-bottom: 4px;  }
+.gap-sm-a { display: inline-block; margin-right: 8px;  margin-bottom: 8px;  }
+.gap-md-a { display: inline-block; margin-right: 16px; margin-bottom: 16px; }
+.gap-lg-a { display: inline-block; margin-right: 24px; margin-bottom: 24px; }
+.gap-xl-a { display: inline-block; margin-right: 32px; margin-bottom: 32px; }
+
+/* ===================== */
+/*  末尾元素去除多余间距    */
+/* ===================== */
+.gap-xs:last-child,
+.gap-sm:last-child,
+.gap-md:last-child,
+.gap-lg:last-child,
+.gap-xl:last-child   { margin-right: 0; }
+
+.gap-xs-v:last-child,
+.gap-sm-v:last-child,
+.gap-md-v:last-child,
+.gap-lg-v:last-child,
+.gap-xl-v:last-child { margin-bottom: 0; }
+
+.gap-xs-a:last-child,
+.gap-sm-a:last-child,
+.gap-md-a:last-child,
+.gap-lg-a:last-child,
+.gap-xl-a:last-child { margin-right: 0; margin-bottom: 0; }
