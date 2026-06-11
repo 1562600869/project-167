@@ -1,0 +1,80 @@
+/* ============================================================
+   Gap Utility Classes — .gap-{size}
+   原理：使用 CSS `gap` 属性（而非 margin）实现内联块级间距
+   ============================================================
+
+   为什么选择 `gap` 而非 `margin`？
+   ─────────────────────────────────
+   1. `gap` 仅在子元素之间产生间距，不会在容器的首尾两端添加多余空间；
+      而 `margin` 需要额外处理首尾元素（如 :first-child / :last-child）。
+   2. `gap` 同时支持水平方向（column-gap）和垂直方向（row-gap），
+      语义清晰、代码简洁。
+   3. `gap` 在现代浏览器中（Chrome 84+, Firefox 63+, Safari 14.1+）
+      对 Flexbox / Grid 容器均已得到良好支持。
+
+   尺寸定义：
+   ─────────────────────────────────
+   Class          | gap 值    | 适用场景
+   .gap-xs        | 4px       | 极紧凑间距，如图标与文字
+   .gap-sm        | 8px       | 按钮组、标签列表
+   .gap-md        | 16px      | 表单字段、卡片内元素
+   .gap-lg        | 24px      | 卡片之间、区块分隔
+   .gap-xl        | 32px      | 页面级大区块间距
+
+   适配方向：
+   ─────────────────────────────────
+   .gap-{size}       → 同时设置 row-gap + column-gap（默认，水平+垂直）
+   .gap-x-{size}     → 仅设置 column-gap（水平方向）
+   .gap-y-{size}     → 仅设置 row-gap（垂直方向）
+   ============================================================ */
+
+/* ---------- Base reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Size tokens ---------- */
+:root {
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+}
+
+/* ---------- Container requirement ---------- */
+/* gap 仅在 flex / grid / inline-flex / inline-grid 容器中生效 */
+.gap-row  { display: flex; flex-wrap: wrap; align-items: center; }
+.gap-col  { display: flex; flex-direction: column; }
+.gap-grid { display: grid; }
+
+/* ============================================================
+   全方向 gap（row-gap + column-gap 同时生效）
+   ============================================================ */
+.gap-xs  { gap: var(--gap-xs); }
+.gap-sm  { gap: var(--gap-sm); }
+.gap-md  { gap: var(--gap-md); }
+.gap-lg  { gap: var(--gap-lg); }
+.gap-xl  { gap: var(--gap-xl); }
+
+/* ============================================================
+   水平方向 gap（column-gap）
+   ============================================================ */
+.gap-x-xs { column-gap: var(--gap-xs); }
+.gap-x-sm { column-gap: var(--gap-sm); }
+.gap-x-md { column-gap: var(--gap-md); }
+.gap-x-lg { column-gap: var(--gap-lg); }
+.gap-x-xl { column-gap: var(--gap-xl); }
+
+/* ============================================================
+   垂直方向 gap（row-gap）
+   ============================================================ */
+.gap-y-xs { row-gap: var(--gap-xs); }
+.gap-y-sm { row-gap: var(--gap-sm); }
+.gap-y-md { row-gap: var(--gap-md); }
+.gap-y-lg { row-gap: var(--gap-lg); }
+.gap-y-xl { row-gap: var(--gap-xl); }

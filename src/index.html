@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gap 间距工具类文档 — .gap-{size}</title>
+  <link rel="stylesheet" href="gap.css" />
+  <style>
+    /* ---- 页面基础样式（仅用于文档展示，非工具类） ---- */
+    body {
+      font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      color: #1a1a1a;
+      background: #f8f9fa;
+      line-height: 1.7;
+      padding: 48px 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    h2 { font-size: 1.4rem; margin-top: 48px; margin-bottom: 16px; border-bottom: 2px solid #e9ecef; padding-bottom: 8px; }
+    h3 { font-size: 1.1rem; margin-top: 32px; margin-bottom: 12px; }
+    p, li { color: #343a40; }
+    code {
+      background: #e9ecef;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.9em;
+      font-family: "Fira Code", Consolas, monospace;
+    }
+    pre {
+      background: #212529;
+      color: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    .demo-box {
+      background: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 16px 0;
+    }
+    .demo-box .label { font-size: 0.8rem; color: #868e96; margin-bottom: 12px; }
+
+    /* ---- 演示用子元素样式 ---- */
+    .item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #4263eb;
+      color: #fff;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .item--light { background: #dbe4ff; color: #364fc7; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #4263eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #3b5bdb; }
+    .btn--outline {
+      background: transparent;
+      color: #4263eb;
+      border: 1.5px solid #4263eb;
+    }
+    .btn--outline:hover { background: #edf2ff; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background: #e9ecef;
+      color: #495057;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #dee2e6;
+    }
+    th { background: #f1f3f5; font-size: 0.875rem; }
+    .badge {
+      display: inline-block;
+      background: #4263eb;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    .note {
+      background: #fff3bf;
+      border-left: 4px solid #fab005;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: #5c4b00;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gap 间距工具类文档</h1>
+  <p style="color:#868e96; margin-bottom:0;">CSS utility class <code>.gap-{size}</code> — 内联块级间距解决方案</p>
+
+  <!-- ============================================================ -->
+  <h2>一、为什么使用 <code>gap</code> 而不是 <code>margin</code>？</h2>
+
+  <p>传统上，给一组内联元素（按钮、标签等）添加间距通常使用 <code>margin-right</code> 或 <code>margin-bottom</code>。
+     这种方式存在以下痛点：</p>
+  <ul style="margin: 12px 0 12px 20px;">
+    <li><strong>首尾多余空间</strong>：最后一个元素的 <code>margin-right</code> 会在容器末尾留下一段空白，
+        需要 <code>:last-child { margin-right: 0; }</code> 来修正。</li>
+    <li><strong>负 margin hack</strong>：有些方案对容器设置负 margin 以抵消子元素的外边距，增加了理解成本。</li>
+    <li><strong>方向单一</strong>：<code>margin</code> 只能单向处理，水平与垂直需要分开维护。</li>
+  </ul>
+
+  <p><strong><code>gap</code> 属性</strong>专为容器内子元素之间的间距而设计，完美规避上述问题：</p>
+  <ul style="margin: 12px 0 12px 20px;">
+    <li>仅在子元素<strong>之间</strong>产生间距，首尾无多余空间</li>
+    <li>通过 <code>row-gap</code> / <code>column-gap</code> 独立控制垂直和水平方向</li>
+    <li>在 Flexbox 和 Grid 容器中原生支持，无需额外 hack</li>
+  </ul>
+
+  <div class="note">
+    <strong>前提条件：</strong><code>gap</code> 仅在 <code>display: flex</code>、<code>display: inline-flex</code>、
+    <code>display: grid</code> 或 <code>display: inline-grid</code> 容器中生效。
+    请确保容器已设置对应的 display 值。
+  </div>
+
+  <div class="demo-box">
+    <div class="label">对比演示：margin vs gap</div>
+    <!-- margin 方案 -->
+    <p style="font-size:0.85rem; margin-bottom:8px; color:#868e96;">❌ margin 方案（末尾多出空白）：</p>
+    <div style="display:flex; flex-wrap:wrap; border:1px dashed #adb5bd; border-radius:6px; padding:12px; margin-bottom:16px;">
+      <span class="item" style="margin-right:8px;">A</span>
+      <span class="item" style="margin-right:8px;">B</span>
+      <span class="item" style="margin-right:8px;">C</span>
+    </div>
+    <!-- gap 方案 -->
+    <p style="font-size:0.85rem; margin-bottom:8px; color:#868e96;">✅ gap 方案（间距精确在元素之间）：</p>
+    <div class="gap-row gap-sm" style="border:1px dashed #adb5bd; border-radius:6px; padding:12px;">
+      <span class="item">A</span>
+      <span class="item">B</span>
+      <span class="item">C</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>二、尺寸定义</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Class</th>
+        <th>CSS 变量</th>
+        <th>间距值</th>
+        <th>适用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>.gap-xs</code></td><td><code>--gap-xs</code></td><td><strong>4px</strong></td><td>图标与文字、极紧凑排列</td></tr>
+      <tr><td><code>.gap-sm</code></td><td><code>--gap-sm</code></td><td><strong>8px</strong></td><td>按钮组、标签列表</td></tr>
+      <tr><td><code>.gap-md</code></td><td><code>--gap-md</code></td><td><strong>16px</strong></td><td>表单字段、卡片内元素</td></tr>
+      <tr><td><code>.gap-lg</code></td><td><code>--gap-lg</code></td><td><strong>24px</strong></td><td>卡片之间、区块分隔</td></tr>
+      <tr><td><code>.gap-xl</code></td><td><code>--gap-xl</code></td><td><strong>32px</strong></td><td>页面级大区块间距</td></tr>
+    </tbody>
+  </table>
+
+  <div class="demo-box">
+    <div class="label">各尺寸直观对比</div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-xs (4px)</p>
+    <div class="gap-row gap-xs" style="margin-bottom:14px;">
+      <span class="item item--light">Xs</span>
+      <span class="item item--light">Xs</span>
+      <span class="item item--light">Xs</span>
+    </div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-sm (8px)</p>
+    <div class="gap-row gap-sm" style="margin-bottom:14px;">
+      <span class="item item--light">Sm</span>
+      <span class="item item--light">Sm</span>
+      <span class="item item--light">Sm</span>
+    </div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-md (16px)</p>
+    <div class="gap-row gap-md" style="margin-bottom:14px;">
+      <span class="item item--light">Md</span>
+      <span class="item item--light">Md</span>
+      <span class="item item--light">Md</span>
+    </div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-lg (24px)</p>
+    <div class="gap-row gap-lg" style="margin-bottom:14px;">
+      <span class="item item--light">Lg</span>
+      <span class="item item--light">Lg</span>
+      <span class="item item--light">Lg</span>
+    </div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-xl (32px)</p>
+    <div class="gap-row gap-xl">
+      <span class="item item--light">Xl</span>
+      <span class="item item--light">Xl</span>
+      <span class="item item--light">Xl</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>三、适配方向</h2>
+
+  <p>通过在类名中加入方向前缀 <code>x</code>（水平）或 <code>y</code>（垂直），可以精确控制间距方向：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>类名模式</th>
+        <th>对应属性</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>.gap-{size}</code></td><td><code>gap</code></td><td>同时作用于水平和垂直方向（默认）</td></tr>
+      <tr><td><code>.gap-x-{size}</code></td><td><code>column-gap</code></td><td>仅水平方向</td></tr>
+      <tr><td><code>.gap-y-{size}</code></td><td><code>row-gap</code></td><td>仅垂直方向</td></tr>
+    </tbody>
+  </table>
+
+  <div class="demo-box">
+    <div class="label">方向对比：水平 vs 垂直（均使用 gap-md / 16px）</div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-x-md（仅水平）</p>
+    <div class="gap-row gap-x-md" style="margin-bottom:16px;">
+      <span class="item item--light">1</span>
+      <span class="item item--light">2</span>
+      <span class="item item--light">3</span>
+    </div>
+
+    <p style="font-size:0.85rem; color:#868e96; margin-bottom:6px;">gap-y-md（仅垂直）</p>
+    <div class="gap-col gap-y-md">
+      <span class="item item--light">1</span>
+      <span class="item item--light">2</span>
+      <span class="item item--light">3</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>四、实战示例 — <code>.gap-sm</code> 在按钮组中的应用</h2>
+
+  <p>按钮组是最常见的场景之一。使用 <code>.gap-row</code>（flex 容器）配合 <code>.gap-sm</code>（8px 间距），
+     即可让按钮之间保持统一、紧凑的间距，无需任何 <code>margin</code> hack。</p>
+
+  <pre><code>&lt;!-- 按钮组 HTML --&gt;
+&lt;div class="gap-row gap-sm"&gt;
+  &lt;button class="btn"&gt;确认&lt;/button&gt;
+  &lt;button class="btn btn--outline"&gt;取消&lt;/button&gt;
+  &lt;button class="btn btn--outline"&gt;重置&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="demo-box">
+    <div class="label">效果演示</div>
+    <div class="gap-row gap-sm">
+      <button class="btn">确认</button>
+      <button class="btn btn--outline">取消</button>
+      <button class="btn btn--outline">重置</button>
+    </div>
+  </div>
+
+  <h3>换行场景</h3>
+  <p>当按钮数量较多或容器宽度有限时，<code>flex-wrap: wrap</code> 让按钮自动换行，
+     <code>gap</code> 同时控制行间距和列间距，无需额外设置：</p>
+
+  <pre><code>&lt;!-- 自动换行的按钮组 --&gt;
+&lt;div class="gap-row gap-sm" style="max-width: 320px;"&gt;
+  &lt;button class="btn"&gt;保存&lt;/button&gt;
+  &lt;button class="btn"&gt;发布&lt;/button&gt;
+  &lt;button class="btn"&gt;预览&lt;/button&gt;
+  &lt;button class="btn"&gt;导出&lt;/button&gt;
+  &lt;button class="btn"&gt;分享&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="demo-box">
+    <div class="label">换行效果</div>
+    <div class="gap-row gap-sm" style="max-width: 320px;">
+      <button class="btn">保存</button>
+      <button class="btn">发布</button>
+      <button class="btn">预览</button>
+      <button class="btn">导出</button>
+      <button class="btn">分享</button>
+    </div>
+  </div>
+
+  <h3>标签列表</h3>
+  <p><code>.gap-sm</code> 同样适用于标签（Tag）列表：</p>
+
+  <div class="demo-box">
+    <div class="label">标签列表</div>
+    <div class="gap-row gap-sm">
+      <span class="tag">CSS</span>
+      <span class="tag">Flexbox</span>
+      <span class="tag">Gap</span>
+      <span class="tag">Utility</span>
+      <span class="tag">Frontend</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>五、使用要点总结</h2>
+
+  <ol style="margin-left: 20px;">
+    <li>确保容器设置了 <code>display: flex</code> 或 <code>display: grid</code>
+        （可使用辅助类 <code>.gap-row</code> / <code>.gap-col</code> / <code>.gap-grid</code>）。</li>
+    <li>在容器元素上添加 <code>.gap-{size}</code>，而非子元素。</li>
+    <li>需要单方向间距时，使用 <code>.gap-x-{size}</code> 或 <code>.gap-y-{size}</code>。</li>
+    <li>间距值通过 CSS 变量（<code>--gap-xs</code> ~ <code>--gap-xl</code>）统一管理，
+        可在主题层覆盖以满足不同设计体系。</li>
+    <li><strong>浏览器兼容性</strong>：Flex gap 需要 Chrome 84+、Firefox 63+、Safari 14.1+；
+        如需兼容更旧浏览器，请考虑 fallback 方案（如 margin + 负 margin 组合）。</li>
+  </ol>
+
+  <!-- ============================================================ -->
+  <h2>六、API 速查表</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Class</th>
+        <th>CSS 输出</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>.gap-xs</code></td><td><code>gap: 4px;</code></td></tr>
+      <tr><td><code>.gap-sm</code></td><td><code>gap: 8px;</code></td></tr>
+      <tr><td><code>.gap-md</code></td><td><code>gap: 16px;</code></td></tr>
+      <tr><td><code>.gap-lg</code></td><td><code>gap: 24px;</code></td></tr>
+      <tr><td><code>.gap-xl</code></td><td><code>gap: 32px;</code></td></tr>
+      <tr><td><code>.gap-x-xs</code></td><td><code>column-gap: 4px;</code></td></tr>
+      <tr><td><code>.gap-x-sm</code></td><td><code>column-gap: 8px;</code></td></tr>
+      <tr><td><code>.gap-x-md</code></td><td><code>column-gap: 16px;</code></td></tr>
+      <tr><td><code>.gap-x-lg</code></td><td><code>column-gap: 24px;</code></td></tr>
+      <tr><td><code>.gap-x-xl</code></td><td><code>column-gap: 32px;</code></td></tr>
+      <tr><td><code>.gap-y-xs</code></td><td><code>row-gap: 4px;</code></td></tr>
+      <tr><td><code>.gap-y-sm</code></td><td><code>row-gap: 8px;</code></td></tr>
+      <tr><td><code>.gap-y-md</code></td><td><code>row-gap: 16px;</code></td></tr>
+      <tr><td><code>.gap-y-lg</code></td><td><code>row-gap: 24px;</code></td></tr>
+      <tr><td><code>.gap-y-xl</code></td><td><code>row-gap: 32px;</code></td></tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
